@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kelas 7D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right,#7ef39d,#0f68a9);
+}
+
+header {
+  background: linear-gradient(to right,#232bc5,#FFA1D0);
+  color: black;
+  text-align: center;
+  padding: 20px;
+  border-bottom: 3px solid black;
+}
+
+nav {
+  background: linear-gradient(to right,#232bc5,FFA1 );
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 12px;
+}
+
+nav button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+nav button:hover {
+  background: #1d4ed8;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.grid {
+  max-width: 900px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #d1d5db;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #d1d5db;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #2563eb;
+  color: white;
+}
+</style>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section')
+    .forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const siswa = [
+  { nama: "Agung Setiabudi", foto: "silang.jpg" },
+  { nama: "Alifa Aprilia", foto: "" },
+  { nama: "Alpi Cahaya Ramadan", foto: "" },
+  { nama: "Ane putri heriyanti", foto: "" },
+  { nama: "Ari Oktaviansyah", foto: "" },
+  { nama: "Asti Septiani", foto: "" },
+  { nama: "Deliana", foto: "" },
+  { nama: "Deni Alpiandi", foto: "" },
+  { nama: "Faisal Septiadi (admin)", foto: "" },
+  { nama: "Ica Puspitasari", foto: "" },
+  { nama: "Ikhsan Bayu Novyansyah", foto: "" },
+  { nama: "Kaila Maharani", foto: "" },
+  { nama: "Lia Dayanti", foto: "" },
+  { nama: "M. Alka Daffi Noor. Z", foto: "" },
+  { nama: "M. Fajar Maulana", foto: "" },
+  { nama: "M. Fathan A. R", foto: "" },
+  { nama: "M. Kurnia", foto: "" },
+  { nama: "M. Papu Azhari", foto: "" },
+  { nama: "M. Rizky Fahlevi", foto: "" },
+  { nama: "Mila Maulida", foto: "" },
+  { nama: "Naila wati", foto: "" },
+  { nama: "Nova", foto: "" },
+  { nama: "Raihan nur ardiansyah", foto: "" },
+  { nama: "Raisya raodathul.S", foto: "" },
+  { nama: "Razka Fuad Al Mughni", foto: "" },
+  { nama: "Ridho Rizky maulana", foto: "" },
+  { nama: "Rindiani saptina", foto: "" },
+  { nama: "Ripal", foto: "" },
+  { nama: "Rismayanti", foto: "" },
+  { nama: "Saepul Rohman", foto: "" },
+  { nama: "Salsa", foto: "" },
+  { nama: "Siti nurhalizah", foto: "" },
+  { nama: "Sri Ayu", foto: "" },
+  { nama: "Tiara", foto: "" },
+  { nama: "Zahrana", foto: "" }
+];
+
+window.onload = () => {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  siswa.forEach(s => {
+    grid.innerHTML += `
+      <div class="card">
+        <div class="photo">
+          <img src="foto/${s.foto}" alt="${s.nama}">
+        </div>
+        <div class="name">${s.nama}</div>
+      </div>
+    `;
+  });
+};
+</script>
+</head>
+
+<body>
+
+<header>
+  <h1>WALI KELAS: ERINA RISMAYANTI</h1>
+  <p>Website Kelas 7D</p>
+</header>
+
+<nav>
+  <button onclick="showSection('siswa')">Daftar Siswa</button>
+  <button onclick="showSection('organisasi')">Struktur Organisasi</button>
+  <button onclick="showSection('piket')">Jadwal Piket</button>
+</nav>
+
+<div id="siswa" class="section active">
+  <div class="grid" id="grid"></div>
+</div>
+
+<div id="organisasi" class="section">
+  <div class="grid">
+    <div class="card"><div class="name">Ketua Kelas</div>M.KURNIA</div>
+    <div class="card"><div class="name">Wakil Ketua</div>DENI ALPIANDI</div>
+    <div class="card"><div class="name">Sekretaris 1</div>NOVA</div>
+    <div class="card"><div class="name">Sekretaris 2</div>???</div>
+    <div class="card"><div class="name">Bendahara 1</div>???</div>
+    <div class="card"><div class="name">Bendahara 2</div>???</div>
+  </div>
+</div>
+  
+  
+
+<div id="piket" class="section">
+  <table>
+    <tr>
+      <th>Senin</th>
+      <th>Selasa</th>
+      <th>Rabu</th>
+      <th>Kamis</th>
+      <th>Jumat</th>
+    </tr>
+    <tr>
+      <td>?????</td>
+      <td>?????</td>
+      <td>?????</td>
+      <td>?????</td>
+      <td>?????</td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>
